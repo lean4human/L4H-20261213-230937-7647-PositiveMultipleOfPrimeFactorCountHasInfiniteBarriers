@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-230937-7647-PositiveMultipleOfPrimeFactorCountHasInfiniteBarriers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3177d3d884733cc20b8f4f337065635d04b066a320973fb434373d4f527486db",
+      "source": {
+        "revision": "ac1094c202429755cbeee44a0a48e71b441a01c2",
+        "path": "README.md",
+        "sha256": "75c65c28e7638d1b198a6102490c7fd8a061d41def4d409fba911fbdbdb4e4b6",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 1, printed p. 71, equation (1) and the paragraph before Theorem 1. Infinitely many barriers for a fixed positive multiple of the distinct prime factor count.",
+        "prior_credit": "Paul Erdős posed the scaled question. Cheuk Fung Lau's Theorem 1.3 and its translated bound give a complete affirmative answer in the 2026 preprint."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real number $\\varepsilon>0$ such that, for infinitely many positive integers $n$, every positive integer $m<n$ satisfies\n$$\nm+\\varepsilon\\,\\omega(m)\\le n?\n$$",
+          "title": "Erdős Problem 413 on scaled barriers for the distinct prime factor count",
+          "value": "The formal target fixes the positive coefficient before choosing infinitely many endpoints, and verifies the inequality at every positive gap."
+        },
+        "zh": {
+          "statement": "是否存在一个实数 $\\varepsilon>0$，使得对无穷多个正整数 $n$，每个小于 $n$ 的正整数 $m$ 都满足\n$$\nm+\\varepsilon\\,\\omega(m)\\le n\\,?\n$$",
+          "title": "Erdős 第 413 题：不同素因子数的缩放障碍",
+          "value": "形式化目标先固定一个正系数，再要求有无穷多个端点，并核验每个正间距的不等式。"
+        }
+      }
+    }
+  }
 }
