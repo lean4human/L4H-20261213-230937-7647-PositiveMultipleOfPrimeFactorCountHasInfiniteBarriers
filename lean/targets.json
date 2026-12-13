@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3177d3d884733cc20b8f4f337065635d04b066a320973fb434373d4f527486db",
-      "source": {
-        "revision": "7a3fd9a8ad3c41d9ee4e7c6bfbe22e7d7b85f668",
-        "path": "README.md",
-        "sha256": "1925341ea3ec352f10b0f5ae9ce5d9ee5ffd5c380bd02a0d13710b217c711f66",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 1, printed p. 71, equation (1) and the paragraph before Theorem 1. Infinitely many barriers for a fixed positive multiple of the distinct prime factor count.",
-        "prior_credit": "Paul Erdős posed the scaled question. Cheuk Fung Lau's Theorem 1.3 and its translated bound give a complete affirmative answer in the 2026 preprint."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real number $\\varepsilon>0$ such that, for infinitely many positive integers $n$, every positive integer $m<n$ satisfies\n$$\nm+\\varepsilon\\,\\omega(m)\\le n?\n$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 413 题：不同素因子数的缩放障碍",
           "value": "形式化目标先固定一个正系数，再要求有无穷多个端点，并核验每个正间距的不等式。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "排除端点零。端点一的内部条件为空，端点二只检查一。输入一的计数为零。输入等于端点时不参与检查。间距一仍受约束，等号允许。",
+        "correspondence": {
+          "conclusion": "满足要求的端点组成无限集合。在每一个端点之前，每个正整数加上系数乘以其不同素因子数，所得值都小于或等于该端点。",
+          "correspondence": "式（1）代入原文的缩放函数便得冻结稿的不等式。存在量词绑定系数，集合谓词绑定端点，全称量词绑定每个较小正整数。实数强制转换保留整数大小和计数。",
+          "definitions": "原文的 ν 与冻结稿的 ω 均为不同素因子数。Mathlib 将素因子列表去重后计数。一没有素因子，因此计数为零。",
+          "hypotheses": "系数是一个固定的正实数。端点与被考察的整数均为正整数，被考察的整数严格小于端点。",
+          "reviewer": "site-review-VBMD89xQxFq4cqoLAqZqPUSilJDuUmKZIFWjVmT-lTM",
+          "scope": "闭合命题涵盖原文正系数存在性。其否定要求每个正系数都至多有有限多个障碍。系数固定为一的第一问、轨道汇合问题、按重数计数的变体与指数乘积正密度定理各有自己的结论。",
+          "source_statement": "Paul Erdős，Acta Mathematica Academiae Scientiarum Hungaricae 第三十三卷第一至二期，一九七九年，第七十一至八十页。第一节印本第七十一页在式（1）定义障碍，随后在以 Perhaps I should explain 开头的段落提出正倍数也许有无穷多个障碍的问题。Erdős Problems 第四百一十三题将此列为第二问。"
+        },
+        "dependencies": "冻结目标使用 Mathlib 的实数、自然数、集合无限性与不同素因子计数。Lau 的筛法定理及平移用于核对文献答案，冻结命题自身没有额外的数学假设。",
+        "domains": "系数在实数中取值。Lean 以非零自然数表示正整数，并把参与加法及比较的数值无损转换为实数。",
+        "evidence": {
+          "audit_sha256": "2045d9bda5c9c1bcda2f371f466b222a10f004f7d3cb3090d2cf43e37ff28b3b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4043e5dabc7b95b80a58912fbfaaa3f3776f1999fa7edc1dd9b1ca563838038b"
+        },
+        "nonvacuity": "严格正系数排除零系数带来的平凡结论。单个端点的空条件不能满足无限性。文献解答给出一个统一系数，同时覆盖无穷多个端点及其每一个正间距。",
+        "preparer": "site-publication-7a3fd9a8ad3c41d9ee4e7c6bfbe22e7d7b85f668",
+        "reviewer": "site-review-VBMD89xQxFq4cqoLAqZqPUSilJDuUmKZIFWjVmT-lTM",
+        "source_sha256": "1925341ea3ec352f10b0f5ae9ce5d9ee5ffd5c380bd02a0d13710b217c711f66",
+        "target_digest": "3177d3d884733cc20b8f4f337065635d04b066a320973fb434373d4f527486db"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 1, printed p. 71, equation (1) and the paragraph before Theorem 1. Infinitely many barriers for a fixed positive multiple of the distinct prime factor count.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the scaled question. Cheuk Fung Lau's Theorem 1.3 and its translated bound give a complete affirmative answer in the 2026 preprint.",
+        "revision": "7a3fd9a8ad3c41d9ee4e7c6bfbe22e7d7b85f668",
+        "sha256": "1925341ea3ec352f10b0f5ae9ce5d9ee5ffd5c380bd02a0d13710b217c711f66"
+      },
+      "state": "ready",
+      "target_digest": "3177d3d884733cc20b8f4f337065635d04b066a320973fb434373d4f527486db"
     }
   }
 }

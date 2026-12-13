@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零不在系数范围内。系数一的版本是独立第一问。对端点三，输入二已经说明系数大于一并非总能满足局部约束。",
+      "clause": "positive-real-coefficient",
+      "conclusion": "命题要求找到一个同时可用于无穷多个端点的正系数。Lau 定理的统一常数允许在选择端点以前确定系数。",
+      "definitions": "这里的系数是乘在不同素因子数上的实数因子，原文的某个正系数与 Lean 中的正实数具有同一含义。",
+      "dependencies": "这个量词仅用到实数、严格序和存在量词。构造文献见证时才用到 Lau 定理 1.3 的正的统一常数。",
+      "hypotheses": "严格正性是见证必须满足的约束。冻结命题没有平方自由、密度、固定阈值或其他外加前提。",
+      "nonvacuity": "允许系数为零会使任意正整数端点都成立。正性保留真实限制，例如端点三处输入二的素因子数为一。",
+      "quantifiers": "存在量词在端点的无限集合之外。先选一个实数系数，再让它用于每个端点与每个较小的正整数。",
+      "scope_and_credit": "Erdős 在原文提出正倍数版本。Lau 给出一个可以统一使用的正系数。见证的存在性完整回答第二问，最优系数属于另一个问题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点一的全称条件为空。固定上游声明还可包含端点零，删去这一个元素不影响无限性。",
+      "clause": "infinitely-many-positive-endpoints",
+      "conclusion": "任给自然数界限，都能在其上方找到一个好端点。若否定整题，则每个正系数各自的好端点集合均有限。",
+      "definitions": "障碍是满足式（1）的端点。Set.Infinite 表达端点集合无限。在自然数中，这也等价于端点集合无上界。",
+      "dependencies": "自然数初始区间有限，因此自然数集合的无限性与无上界等价。平移两单位在剩余端点上是单射。",
+      "hypotheses": "集合的成员必须是正自然数，同时满足内部全称条件。实数系数固定在集合外，对每个成员通用。",
+      "nonvacuity": "无穷多个互异端点的要求排除只给出单个空范围端点或一张任意长的有限样本表作为完整证明。",
+      "quantifiers": "在同一个系数下收集满足条件的端点并证明集合无限。每个端点都要同时通过其全部输入的检查。",
+      "scope_and_credit": "原文明确要求无穷多个障碍。定理 1 关于素因数分解指数乘积的正密度结论属于另一个算术函数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "输入一纳入检查。输入零排除，上游包含它时计数为零且约束自动成立。间距一必须检查，间距零排除。",
+      "clause": "every-smaller-positive-input",
+      "conclusion": "每个合法输入都受检查。对固定系数，某端点不合格当且仅当至少一个合法输入使左端严格超过端点。",
+      "definitions": "对正整数输入与端点，令间距为端点减输入。这样的输入和从一到端点减一的整数间距逐一对应。",
+      "dependencies": "范围转换只需正整数减法。设原端点为 N，取 n = N − 2，则原定理所用间距 j = N − m = n − m + 2，且 1 < j < N。",
+      "hypotheses": "Lean 的两个蕴含前件恰为输入严格为正与输入严格小于端点。这两个前件来自正整数域和原文式（1）。",
+      "nonvacuity": "从端点二开始，合法输入至少有一。Lau 的端点平移把间距一对应到原定理的间距三，同一个端点的其余间距也都适用。",
+      "quantifiers": "在每个好端点内，对所有满足正性和严格小于端点的自然数逐个要求不等式。该全称量词覆盖全部合法间距。",
+      "scope_and_credit": "Acta 式（1）的每个较小输入保留在目标中。Lau 推论 1.5 只在间距至少为某固定阈值时给出系数一的约束。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一的素因子列表为空，其计数为零。素数幂无论指数多大都只贡献一个不同素因子。",
+      "clause": "distinct-prime-factor-count",
+      "conclusion": "实数强制转换精确表示整数计数，乘以系数后参与实数不等式。冻结命题保留式（1）中的算术函数。",
+      "definitions": "固定 Mathlib 定义计算去重的素因子列表长度。比如十二有二和三两个不同素因子，计数为二。",
+      "dependencies": "Mathlib 的 cardDistinctFactors、cardDistinctFactors_apply 和 cardDistinctFactors_one 给出定义和一的取值。固定上游的 ω 是同一函数的记号。",
+      "hypotheses": "原文的算术函数用于正自然数。Lean 的输入正性条件把目标限制于同一域，尽管库函数也定义于零。",
+      "nonvacuity": "素数幂说明去重的实质作用。例如四在本目标中的计数为一，按重数计算则为二。",
+      "quantifiers": "计数函数应用于每个合法输入。对输入的每个素因子计一次，计数定义独立于系数和所选端点。",
+      "scope_and_credit": "Erdős 原文记为 ν。Lau 用 ω 记不同素因子数，并给出由总重数 Ω 控制 ω 的上界。实际目标只使用 ω 的计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "边界允许等号。例如系数一、端点三、输入二时左端等于三。间距一也满足上面使用的对数估计。",
+      "clause": "weak-barrier-inequality",
+      "conclusion": "令 k = n − m ≥ 1。Lau 的平移界给出 ω(m) ≤ C log(k+2)。由 log(k+2) ≤ k+1 ≤ 2k，取 ε = 1/(2C)，即得 εω(m) ≤ k 和原不等式。",
+      "definitions": "冻结式把原文的 f 取为正系数乘以不同素因子数。移项后得到系数乘以计数至多等于正间距。",
+      "dependencies": "逻辑对应直接来自 Acta 印本式（1）。完整的肯定方向来自 Lau 定理 1.3 及紧接其后的平移说明，再用实数对数的基本不等式。",
+      "hypotheses": "参与乘加和比较的量值在实数中计算。待检查的输入范围保证正间距，因此统一的对数界可转成线性界。",
+      "nonvacuity": "同一系数适用于全部正间距和无穷多个端点。若要否证闭合命题，必须对每个正系数证明充分大的所有端点都有严格越界的输入。",
+      "quantifiers": "在选定正系数以及一个好端点后，同一个非严格约束对所有合法输入成立。没有对每一项重新选系数。",
+      "scope_and_credit": "Erdős 提出该问，Lau 的统一对数界给出无条件的肯定答案。固定 Formal Conjectures 声明的证明体是 sorry，只作为命题定位。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4043e5dabc7b95b80a58912fbfaaa3f3776f1999fa7edc1dd9b1ca563838038b",
+  "repository": "lean4human/L4H-20261213-230937-7647-PositiveMultipleOfPrimeFactorCountHasInfiniteBarriers",
+  "reviewer_operation": "site-review-VBMD89xQxFq4cqoLAqZqPUSilJDuUmKZIFWjVmT-lTM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原问见 Paul Erdős 一九七九年 Acta Mathematica Academiae Scientiarum Hungaricae 第 33 卷第 1–2 期第 71–80 页。印本第 71 页第 1 节式（1）是 m + f(m) ≤ n，并明确要求所有 m < n。以 Perhaps I should explain 开头的一段把 ν 定义为不同素因子数，随后写道 “I could not even prove that εν(n) has infinitely many barriers for some ε > 0.” 这是一则独立的存在性提问。Erdős Problems 413 固定页面把它列为第二问。Math. Magazine 第 52 卷第 2 期第 67–70 页、第 68 页第 4 题 Barriers 另有同年的正倍数提问。即使把该重述版的障碍式读为严格不等式，在第二问中非严格见证也可减半得到严格见证：计数为正时乘积严格变小，计数为零时已有 m < n。严格方向直接蕴含非严格方向。\n\n原文到冻结命题的改写只展开障碍定义，并用正自然数表示正整数。ν 与冻结稿的 ω 都按不同素因子计数。固定 Formal Conjectures 提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos413.erdos_413.parts.ii 位于第 88 行。展开 IsBarrier 后，额外的输入零满足 0 + ε·ω(0) ≤ n，因为 ω(0) = 0。把端点零移出只删去一个数，故两边的无限性等价。Mathlib 对一的计数也是零。所有变量在 wishpool_target_prop 中绑定。其否定等价于对任一正系数，存在可依赖该系数的截止点，此后每个端点都存在一个严格较小的正输入使左端严格越过端点。\n\n管理详情 revision 3 将 Cheuk Fung (Joshua) Lau 的 On the Number of Prime Factors of Consecutive Integers、arXiv:2604.15042v3、二〇二六年十月十三日、第 3 页定理 1.3 及随后平移段落标为 written-proof。定理给一个 C > 0 及无穷多个正整数 N，对每个 1 < j < N 控制 ω(N−j) ≤ Ω(N−j) ≤ C log j。去掉 N ≤ 2 后，平移为 n = N−2 仍给出无穷多个正整数 n。任取 0 < m < n，令 k = n−m 和 j = k+2。此时 1 < j < N，故 ω(m) ≤ C log(k+2) ≤ 2Ck。取同一个 ε = 1/(2C)，即得完整的肯定方向，包括间距一。定理应用的是无条件的筛法结果。Lau 推论 1.5 的系数一只覆盖阈值以上间距，第一问仍需在同一批端点上同时覆盖阈值以下的正间距。原文提问的归功是 Erdős，后续书面解答的归功是 Lau。\n\n同一管理修订的四条书目分别对应 Acta 原问、Mathematics Magazine 同年重述、Thomas F. Bloom 的题库索引、Lau 的完整书面解答。第一条 origin 署名 Paul Erdős，年份字段记录所引原文的 1979 年。数论和素数分别对应算术函数与不同素因子计数。研究论文、开放问题、Erdős 问题标签符合 Acta 原版形态和题库归属。冻结稿与管理端的两种语言各自题名、题面、假设与来源相同，KaTeX 0.19.1 对两处的英文本各 11 处和中文本各 12 处公式严格渲染通过。题面单独显示系数的严格正性，主式显示系数乘以不同素因子计数，并保留小于或等于号。",
+  "source_digest": "1925341ea3ec352f10b0f5ae9ce5d9ee5ffd5c380bd02a0d13710b217c711f66",
+  "target_id": "proposition"
+}
